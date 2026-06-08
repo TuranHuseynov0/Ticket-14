@@ -1,0 +1,156 @@
+﻿@model RegisterVM
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Qeydiyyat</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background-color: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 0;
+        }
+
+        .auth-card {
+            background-color: #16213e;
+            border: 1px solid #2a2a4a;
+            border-radius: 12px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 420px;
+        }
+
+            .auth-card h4 {
+                color: #ffffff;
+                font-weight: 600;
+                margin-bottom: 4px;
+            }
+
+            .auth-card p {
+                color: #8888aa;
+                font-size: 14px;
+                margin-bottom: 1.5rem;
+            }
+
+        hr {
+            border-color: #2a2a4a;
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            color: #aaaacc;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .form-control {
+            background-color: #0f3460;
+            border: 1px solid #2a2a4a;
+            border-radius: 8px;
+            color: #ffffff;
+            padding: 10px 14px;
+        }
+
+            .form-control::placeholder {
+                color: #555577;
+            }
+
+            .form-control:focus {
+                background-color: #0f3460;
+                border-color: #4a90d9;
+                box-shadow: 0 0 0 3px rgba(74,144,217,0.2);
+                color: #ffffff;
+            }
+
+        .btn-auth {
+            background-color: #1a1a2e;
+            border: 1px solid #4a4a6a;
+            color: #ffffff;
+            border-radius: 8px;
+            padding: 10px;
+            font-weight: 500;
+            width: 100%;
+            margin-top: 1rem;
+            transition: background 0.2s;
+        }
+
+            .btn-auth:hover {
+                background-color: #2a2a4e;
+                color: #ffffff;
+            }
+
+        .auth-link {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 13px;
+            color: #8888aa;
+        }
+
+            .auth-link a {
+                color: #4a90d9;
+                text-decoration: none;
+            }
+
+        .text-danger {
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-card">
+        <h4>Qeydiyyat</h4>
+        <p>Yeni hesab yaradın</p>
+        <hr />
+
+        <form asp-action="Register" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                <label asp-for="FullName">Ad Soyad</label>
+                <input asp-for="FullName" class="form-control" placeholder="Turan Əliyev" />
+                <span asp-validation-for="FullName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Username">İstifadəçi adı</label>
+                <input asp-for="Username" class="form-control" placeholder="turan123" />
+                <span asp-validation-for="Username" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email">Email</label>
+                <input asp-for="Email" class="form-control" placeholder="turan@mail.com" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password">
+                    Şifrə <span style="color:#555577; font-size:11px;">(min. 8 simvol)</span>
+                </label>
+                <input asp-for="Password" type="password" class="form-control" placeholder="••••••••" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ConfirmPassword">Şifrə təkrarı</label>
+                <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="••••••••" />
+                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn-auth">Qeydiyyatdan keç</button>
+
+            <div class="auth-link">
+                Hesabınız var? <a asp-action="Login">Daxil ol</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
